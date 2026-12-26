@@ -1,0 +1,18 @@
+const http=require('http'),path=require('path'),express=require('express'),{Server}=require('socket.io');
+const rooms=require('./rooms'),state=require('./gameState');
+const app=express();app.use(express.static(path.join(__dirname,'..','public')));
+const server=http.createServer(app),io=new Server(server,{maxHttpBufferSize:1e5});
+io.on('connection',sock=>{let room=null;
+const leave=()=>{if(!room)return;const r=room;room=null;sock.leave(r.code);
+if(rooms.leave(r,sock.id)){io.to(r.code).emit('closed','The host left. The room is closed.');io.in(r.code).socketsLeave(r.code)}else io.to(r.code).emit('players',rooms.list(r))};
+const enter=(r,name,ack)=>{room=r;rooms.add(r,sock.id,name);sock.join(r.code);ack({code:r.code,id:sock.id,host:r.host,state:r.state});io.to(r.code).emit('players',rooms.list(r))};
+const ok=f=>typeof f==='function'?f:()=>{};
+sock.on('create',(name,ack)=>{leave();enter(rooms.create(sock.id,state.create()),name,ok(ack))});
+sock.on('join',(code,name,ack)=>{leave();const r=rooms.get(code);ack=ok(ack);
+if(!r)return ack({error:'No room with that code.'});if(r.players.size>=rooms.MAX)return ack({error:'That room is full.'});enter(r,name,ack)});
+sock.on('pose',p=>{if(room&&state.validPose(p))sock.volatile.to(room.code).emit('pose',sock.id,p)});
+sock.on('world',w=>{if(room&&sock.id===room.host&&state.apply(room,w))sock.to(room.code).emit('world',w)});
+sock.on('action',a=>{if(room&&sock.id!==room.host&&a&&(a.t==='report'||a.t==='end'))io.to(room.host).emit('action',sock.id,a)});
+sock.on('leave',leave);sock.on('disconnect',leave)});
+const port=process.env.PORT||3000;server.listen(port,()=>console.log('Last Walk on http://localhost:'+port));
+module.exports=server;

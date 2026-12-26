@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Last Walk: Kapalıçarşı</title>
+<meta name="claude:search" content="First-person psychological horror anomaly game set in Istanbul’s Grand Bazaar. Explore the vaulted corridor with a flashlight and report what changes. Cinematic 3D menu and graphics.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<div class="h" id="st"></div><div class="h" id="bt"></div><div class="h" id="cr"></div><div class="h" id="msg"></div>
+<div class="h" id="nc">00:00</div><div id="fl"></div><div id="go" hidden><b>GAME OVER</b><p id="gs"></p><button id="ga">Start again at 00:00</button><button id="gm">Main menu</button></div><button id="tk">Talk (T)</button><button id="rp">Inspect / report (E)</button>
+<div id="card" class="off" aria-live="polite"></div>
+<div id="menu"><div id="col"><h1>LAST WALK</h1><h2>GRAND BAZAAR</h2><div id="tag">“SOME PLACES NEVER LET YOU LEAVE.”</div>
+<nav id="main"><button class="it" data-a="new">NEW GAME</button><button class="it" data-a="cont" id="cont">CONTINUE</button><button class="it" data-a="multi">MULTIPLAYER</button><button class="it" data-a="set">SETTINGS</button><button class="it" data-a="cred">CREDITS</button><button class="it" data-a="quit">QUIT</button></nav>
+<nav id="pause" hidden><button class="it" data-a="res">RESUME</button><button class="it" data-a="set">SETTINGS</button><button class="it" data-a="title">MAIN MENU</button></nav>
+<div class="pn" id="set" hidden><label>Graphics <select id="q"><option value="4">Ultra</option><option value="3">Epic</option><option value="2" selected>High</option><option value="1">Medium</option><option value="0">Low</option></select></label>
+<label>Volume <input id="vol" type="range" min="0" max="1" step=".05" value=".8"></label>
+<label>Look speed <input id="sen" type="range" min=".4" max="2" step=".1" value="1"></label>
+<label>Brightness <input id="br" type="range" min=".7" max="1.5" step=".05" value="1"></label>
+<label>Bloom <input id="bl" type="range" min="0" max="2" step=".1" value="1"></label>
+<label>Film grain <input id="gr" type="range" min="0" max="2" step=".1" value="1"></label>
+<label>Film effects and shake <input id="fx" type="checkbox" checked></label>
+<label>Head bob <input id="bob" type="checkbox" checked></label><label>Ambience <input id="amb" type="range" min="0" max="1.5" step=".1" value="1"></label>
+<label>Sound effects <input id="sfx" type="range" min="0" max="1.5" step=".1" value="1"></label>
+<label>Field of view <input id="fov" type="range" min="60" max="90" step="1" value="70"></label>
+<label>Shadows <input id="shd" type="checkbox" checked></label><div id="keys"></div><button class="it" id="full">FULLSCREEN</button><button class="it" data-a="back">BACK</button></div>
+<div class="pn" id="multi" hidden><label>Name <input id="mn" maxlength="16" value="Watchman"></label><button class="it" id="mc">CREATE ROOM</button>
+<label>Code <input id="mj" maxlength="5"></label><button class="it" id="mjn">JOIN ROOM</button><p id="ms" aria-live="polite">Offline.</p>
+<button class="it" id="mgo" hidden>ENTER THE BAZAAR</button><button class="it" data-a="back">BACK</button></div>
+<div class="pn" id="cred" hidden><p>Last Walk: Grand Bazaar<br>Concept and design brief: you<br>Code and procedural art: Claude<br>Rendering: three.js</p><button class="it" data-a="back">BACK</button></div>
+<div class="pn" id="quit" hidden><p>You stepped away from the bazaar. You can close this tab now.</p><button class="it" data-a="back">RETURN</button></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script src="js/game.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="js/multiplayer.js"></script></body></html>

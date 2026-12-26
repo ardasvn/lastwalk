@@ -1,0 +1,11 @@
+const THREE=require('three');const ioc=require('socket.io-client');global.io=()=>ioc(URL_,{transports:['websocket']});global.window=global;global.requestAnimationFrame=f=>rafs.push(f);
+const any=()=>{const c={};const p=new Proxy(function(){},{get:(_,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:k in c?c[k]:(c[k]=any()),set:(_,k,v)=>(c[k]=v,true),apply:()=>any(),construct:()=>any()});return p};
+const ctx=()=>new Proxy({},{get:(o,k)=>k in o?o[k]:(k==='createImageData'||k==='getImageData')?(...a)=>({data:new Uint8ClampedArray(a[a.length-2]*a[a.length-1]*4)}):()=>({addColorStop(){}})});
+const els={},el=()=>({style:{},value:'1',checked:true,textContent:'',hidden:false,classList:{add(){},remove(){}},append(){},focus(){},querySelector:()=>null,prepend(){}});
+global.document={getElementById:i=>els[i]||(els[i]=el()),createElement:t=>t==='canvas'?{width:0,height:0,getContext(){return this.x||(this.x=ctx())}}:el(),querySelectorAll:()=>[],body:el(),activeElement:null};
+Object.assign(global,{innerWidth:800,innerHeight:600,devicePixelRatio:1,addEventListener(){},localStorage:{getItem:()=>null,setItem(){},removeItem(){}},matchMedia:()=>({matches:false}),setInterval:f=>ivs.push(f),setTimeout(){}});
+global.AudioContext=function(){const a=any();a.sampleRate=800;a.currentTime=0;a.createBuffer=(c,n)=>{const d=new Float32Array(n|0);return{getChannelData:()=>d}};return a};
+THREE.WebGLRenderer=class{constructor(){this.domElement={};this.shadowMap={}}setPixelRatio(){}setSize(){}setAnimationLoop(f){global.loop=f}};
+THREE.PMREMGenerator=class{fromScene(){return{texture:null}}};THREE.Clock=class{getDelta(){return .05}};
+const Pass=class{constructor(a){this.uniforms=a&&a.uniforms;this.renderTarget1={dispose(){}};this.renderTarget2={dispose(){}}}addPass(){}render(){}setSize(){}setPixelRatio(){}};
+for(const n of['EffectComposer','RenderPass','ShaderPass','UnrealBloomPass'])THREE[n]=Pass;
